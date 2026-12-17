@@ -1,0 +1,36 @@
+services:
+  mongo:
+    image: docker.io/library/mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      target: dev # "prod" for production
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      MONGODB_URI: mongodb://root:example@mongo:27017/db_semina?authSource=admin
+      # MONGODB_URI: mongodb://root:example@mongo:27017/db_semina
+    depends_on:
+      mongo:
+        condition: service_healthy
+    volumes: # dev only: remove for prod
+      - .:/app:Z
+      - /app/node_modules
+
+volumes:
+  mongo_data:
