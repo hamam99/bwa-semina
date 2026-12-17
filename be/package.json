@@ -4,13 +4,19 @@
   "private": true,
   "scripts": {
     "start": "bun ./bin/www",
-    "dev": "nodemon ./bin/www"
+    "dev": "nodemon ./bin/www",
+    "up": "podman compose up -d",
+    "down": "podman compose stop",
+    "logs": "podman compose logs -f api",
+    "rebuild": "podman compose up -d --build -V",
+    "mongodb:start": "brew services start mongodb/brew/mongodb-community@8.0"
   },
   "dependencies": {
-    "cookie-parser": "~1.4.4",
+    "cookie-parser": "~1.4.7",
     "debug": "~2.6.9",
     "dotenv": "^18.0.10",
-    "express": "~4.16.1",
+    "express": "~4.16.4",
+    "http-status-codes": "^2.3.0",
     "morgan": "~1.9.1",
     "nodemon": "^3.1.14"
   }
