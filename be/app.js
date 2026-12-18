@@ -17,8 +17,10 @@ const V1 = "/api/v1/cms";
 
 //routers
 const categoriesRouter = require("./app/api/v1/categories/router");
+const imagesRouter = require("./app/api/v1/images/router");
 const errorHandlerMiddleWare = require("./app/middlewares/handler-error");
 const notFoundMiddleWare = require("./app/middlewares/not-found");
+
 app.use("/", indexRouter);
 // app.use('/', (req, res) => {
 //   res.status(200).json({
@@ -27,6 +29,7 @@ app.use("/", indexRouter);
 // });
 // app.use('/users', usersRouter);
 app.use(V1, categoriesRouter);
+app.use(V1, imagesRouter);
 
 app.use(notFoundMiddleWare);
 app.use(errorHandlerMiddleWare);

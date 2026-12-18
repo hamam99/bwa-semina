@@ -1,7 +1,5 @@
-const { StatusCodes } = require("http-status-codes");
 const Categories = require("../../api/v1/categories/model");
 const BadRequestError = require("../../errors/bad-request");
-const NotFoundError = require("../../errors/not-found");
 const { default: mongoose } = require("mongoose");
 
 const getAllCategories = async () => {

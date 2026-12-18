@@ -11,7 +11,7 @@ const create = async (req, res, next) => {
   try {
     const result = await createCategories(req);
 
-    res.status(201).json({
+    res.status(StatusCodes.CREATED).json({
       data: result,
     });
   } catch (err) {
@@ -23,7 +23,7 @@ const index = async (req, res, next) => {
   try {
     const result = await getAllCategories();
 
-    res.status(200).json({
+    res.status(StatusCodes.OK).json({
       data: result,
     });
   } catch (err) {
@@ -34,7 +34,7 @@ const index = async (req, res, next) => {
 const find = async (req, res, next) => {
   try {
     const result = await getOneCategories(req);
-    res.status(200).json({
+    res.status(StatusCodes.OK).json({
       data: result,
     });
   } catch (err) {
@@ -52,7 +52,7 @@ const update = async (req, res, next) => {
       });
     }
 
-    res.status(200).json({
+    res.status(StatusCodes.OK).json({
       data: result,
     });
   } catch (err) {
